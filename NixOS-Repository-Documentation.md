@@ -1,7 +1,7 @@
 # NixOS Repository Documentation
 
 ## Overview
-This repository contains the configuration, modules, and tooling used to install and manage **NixOS** across the organization.  
+This repository contains the configuration, modules, and tooling used to install and manage **NixOS** across an organization.  
 It enables:
 
 - **Reproducible builds** → all systems are provisioned the same way.  
