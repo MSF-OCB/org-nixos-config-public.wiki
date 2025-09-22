@@ -10,7 +10,7 @@ org-nixos-config-public/org-config/json/tunnels.d/tunnels.json
 
 ````
 This allows the rescue ISO to connect to any SSH relay you might have.
-
+⚠️ **Note:** You only need to add the Rescue-ISO public key to your repository once. After that, the same key can be reused. For safekeeping, it’s recommended to store the key in a password manager such as KeePass or Bitwarden.
 ---
 
 ### 2. Transfer the Private Key
