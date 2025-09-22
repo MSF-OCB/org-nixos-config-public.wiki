@@ -1,4 +1,3 @@
-````markdown
 # NixOS Repository Documentation
 
 ## Overview
