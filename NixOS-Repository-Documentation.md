@@ -35,7 +35,7 @@ flowchart TD
     D --> F
     E --> F[Configured GitHub Secrets]
 
-    F --> G[Hosts Pull Configs + Secrets using SSH KEY IN NPA ACCOUNT<br/>Pushed via GitHub Actions using ROBOT KEY]
+    F --> G[Hosts Pull Configs + Secrets using SSH KEY IN NPA ACCOUNT<br/> or Pushed via GitHub Actions using ROBOT KEY]
 ```
 
 ---
