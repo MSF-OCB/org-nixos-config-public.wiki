@@ -9,7 +9,9 @@
 org-nixos-config-public/org-config/json/tunnels.d/tunnels.json
 
 ````
+
 This allows the rescue ISO to connect to any SSH relay you might have.
+
 ---
 
 ### 2. Transfer the Private Key
