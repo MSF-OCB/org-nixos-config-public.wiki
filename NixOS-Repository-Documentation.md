@@ -1,7 +1,7 @@
 # NixOS Repository Documentation
 
 ## Overview
-This repository contains the configuration, modules, and tooling used to install and manage **NixOS** across an organization.  
+This repository contains the configuration, modules, and tooling used to install and manage **NixOS** across the organization.  
 It enables:
 
 - **Reproducible builds** → all systems are provisioned the same way.  
@@ -12,10 +12,33 @@ It enables:
 ---
 
 ## Initial Setup
-To allow installed devices to pull the latest changes (NixOS version, flake, secrets, and configs) from GitHub, you first need to create a **non-personal GitHub account (NPA)**. This account will serve as a robot user with access to:
 
+To allow installed devices to pull the latest changes (NixOS version, flake, secrets, and configs) from GitHub, you first need to create a **non-personal GitHub account (NPA)**.  
+
+This account acts as a robot user with access to:
 - `org-nixos-config-public` repository  
 - Any other repositories hosting applications you wish to deploy  
+
+---
+
+### Setup Flow (Diagram)
+
+```mermaid
+flowchart TD
+    A[Create NPA GitHub Account] --> B[Generate Personal Access Token<br/>NIXOS_DEMO_KEY_MGMT_API_TOKEN]
+    A --> C[Generate SSH Key Pair<br/>NIXOS_PUBLIC_COMMIT_KEY]
+    A --> D[Generate Secrets Encryption Key<br/>NIXOS_SECRET_MANAGEMENT_VAULT_KEY]
+    A --> E[Generate Robot SSH Key Pair<br/>DEMO_ROBOT_KEY]
+
+    B --> F[Save Token in Repo Secrets]
+    C --> F
+    D --> F
+    E --> F[Configured GitHub Secrets]
+
+    F --> G[Hosts Pull Configs + Secrets<br/>via GitHub Actions]
+```
+
+---
 
 ### Checklist
 - [ ] Create NPA GitHub Account  
@@ -26,62 +49,21 @@ To allow installed devices to pull the latest changes (NixOS version, flake, sec
 
 ---
 
-### Create NPA GitHub Account
-A Non-Personal Account (NPA) is a shared GitHub account created with a generic, role-based email.  
-It is used to automate repository tasks. Each host you add stores its SSH key here, allowing it to pull the latest copy of the code.
-
----
-
-### Create Token in NPA GitHub Account → `NIXOS_DEMO_KEY_MGMT_API_TOKEN`
-1. On the NPA account, create a **Personal Access Token (PAT)**.  
-2. Grant the token the **`admin:public_key`** scope.  
-3. Save the token as a GitHub repository secret under the name `NIXOS_DEMO_KEY_MGMT_API_TOKEN`.  
-
-⚠️ If you choose a different secret name, you must also update the `build_deploy_config.yml` workflow to reflect the change.  
-This token allows each host to add its SSH key to the NPA account.
-
----
-
-### Create SSH Key Pair → `NIXOS_PUBLIC_COMMIT_KEY`
-1. Create an ED25519 SSH key pair.  
-2. Add the **public key** as a **Deploy Key** in the `org-nixos-config-public` repository.  
-3. Save the **private key** as a GitHub secret under the name `NIXOS_PUBLIC_COMMIT_KEY`.  
-
-This allows the `build_deploy_config` action to commit generated configs and secrets back to the repository.
-
----
-
-### Create Secrets Encryption Key → `NIXOS_SECRET_MANAGEMENT_VAULT_KEY`
-Generate a strong symmetric encryption key to protect host drives and secrets.  
-Save it as a GitHub secret with the name `NIXOS_SECRET_MANAGEMENT_VAULT_KEY`.  
-This enables GitHub Actions to decrypt encrypted secret files.
-
----
-
-### Create SSH Key Pair (ED25519) for Robot User
-1. Create an ED25519 SSH key pair.  
-2. Add the **public key** to `org-config/json/keys.json` under the name `robot`.  
-3. Save the **private key** as a GitHub secret → `DEMO_ROBOT_KEY`.  
-
-This allows the `build_deploy_config` action to connect to your hosts and rebuild NixOS with the latest changes.
-
----
-
 ## Repository Structure
 
 ```plaintext
 .
-├── command-not-found.sh      # UX helper for missing commands
-├── CONTRIBUTING.md           # Contribution guidelines
-├── dev.sh                    # Setup dev environment
-├── directory_structure.txt   # Static snapshot of repo tree
-├── flake.lock                # Locked flake dependencies
-├── flake.nix                 # Main flake entrypoint
-├── host-config.nix           # Shared host config
-├── install.sh                # Automated install script
-├── lib.nix                   # Common library functions
-├── LICENSE                   # License file
-├── modules/                  # Reusable NixOS modules
+├── command-not-found.sh
+├── CONTRIBUTING.md
+├── dev.sh
+├── directory_structure.txt
+├── flake.lock
+├── flake.nix
+├── host-config.nix
+├── install.sh
+├── lib.nix
+├── LICENSE
+├── modules/
 │   ├── auto_shutdown.nix
 │   ├── aws.nix
 │   ├── azure.nix
@@ -106,11 +88,11 @@ This allows the `build_deploy_config` action to connect to your hosts and rebuil
 │   ├── virtualbox.nix
 │   ├── vmware.nix
 │   └── zabbixagent.nix
-├── org-config/               # Org-wide overlays & secrets
+├── org-config/
 │   ├── app_configs/
 │   ├── default.nix
 │   ├── deployment_services.nix
-│   ├── hosts/                # Host configs (excluded here)
+│   ├── hosts/
 │   ├── json/
 │   │   ├── keys.json
 │   │   ├── org-metadata.json
@@ -134,6 +116,53 @@ This allows the `build_deploy_config` action to connect to your hosts and rebuil
     ├── docker-opt.nix
     ├── sshrelay.nix
     └── traefik.nix
+```
+
+---
+
+### Repo Structure (Diagram)
+
+```mermaid
+graph TD
+    R[Root Repo] --> M[modules/]
+    R --> O[org-config/]
+    R --> S[scripts/]
+    R --> T[tests/]
+
+    M --> m1[network.nix]
+    M --> m2[docker.nix]
+    M --> m3[traefik.nix]
+    M --> m4[zabbixagent.nix]
+
+    O --> o1[app_configs/]
+    O --> o2[json/]
+    O --> o3[secrets/]
+
+    S --> s1[build_iso.sh]
+    S --> s2[dev_environment/]
+    S --> s3[python_nixostools/]
+
+    T --> t1[docker-opt.nix]
+    T --> t2[sshrelay.nix]
+    T --> t3[traefik.nix]
+```
+
+---
+
+## How Hosts Pull Configs (Diagram)
+
+```mermaid
+sequenceDiagram
+    participant Host
+    participant GitHub Actions
+    participant NPA Account
+    participant Repo[org-nixos-config-public]
+
+    Host->>GitHub Actions: Request latest config
+    GitHub Actions->>NPA Account: Use Token & Keys
+    GitHub Actions->>Repo: Fetch configs & secrets
+    Repo->>GitHub Actions: Provide latest build
+    GitHub Actions->>Host: Deploy configs, rebuild NixOS
 ```
 
 ---
@@ -176,4 +205,3 @@ Validation and integration tests:
 - `data/` → Fixtures for test environments  
 
 ---
-````
