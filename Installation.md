@@ -12,7 +12,7 @@ Use only for a new machine installation or when you don’t care about the exist
 <summary><strong>View assumptions</strong></summary>
 
 * The target must be running **x86-64 Linux with kexec support** and you must be able to SSH into the machine as root.
-* One way to do this is to boot using the [[NixOS installer ISO image](https://github.com/MSF-OCB/org-nixos-config-public/wiki/Build-ISO)](https://github.com/MSF-OCB/org-nixos-config-public/wiki/Build-ISO).
+* One way to do this is to boot using the [NixOS installer ISO image](https://github.com/MSF-OCB/org-nixos-config-public/wiki/Build-ISO).
 
 </details>
 
