@@ -1,34 +1,23 @@
 # NixOS Installation using `nixos-anywhere` (Step-by-Step)
 
 **⚠️ Caution:**
-This installation will **format and delete all data** from the target machine disk.
+This installation will **format and delete all data** from the target machine disk.  
 Use only for a new machine installation or when you don’t care about the existing data.
 
 ---
 
 ## Assumptions & Requirements
 
-<details>
-<summary><strong>View assumptions</strong></summary>
-
-* The target must be running **x86-64 Linux with kexec support** and you must be able to SSH into the machine as root.
-* One way to do this is to boot using the [NixOS installer ISO image](https://github.com/MSF-OCB/org-nixos-config-public/wiki/Build-ISO).
-
-</details>
-
-<details>
-<summary><strong>View installation machine requirements</strong></summary>
-
-* Any machine with **Nix** installed (e.g., NixOS).
-* Able to build nix derivations for the target platform (or use `--build-on-remote`).
-
-</details>
+* The target must be running **any Linux-based x86-64 environment with kexec support**, and you must be able to SSH into the machine as root.
+* If you do **not** have a Linux environment with kexec support, boot the target using the [rescue ISO created from this repo](https://github.com/MSF-OCB/org-nixos-config-public/wiki/Build-ISO).
+* Any machine with **Nix** installed (e.g., NixOS) can act as the installation machine.
+* The installation machine must be able to build nix derivations for the target platform (or use `--build-on-remote`).
 
 ---
 
 ## Quick Start (Checklist)
 
-* [ ] Boot target from NixOS ISO
+* [ ] Boot target from Linux w/ kexec support **or** NixOS ISO
 * [ ] Identify target disk(s)
 * [ ] Set `disko.diskDevice` in `<host>.nix` (and Data disk if Azure)
 * [ ] Start `ssh-agent` & add your private key
@@ -38,31 +27,26 @@ Use only for a new machine installation or when you don’t care about the exist
 
 ---
 
-## Step-by-Step
+## Step 1 — Boot the Target
 
-<details open>
-<summary><strong>Step 1 — Boot the target from [NixOS ISO](https://github.com/MSF-OCB/org-nixos-config-public/wiki/Build-ISO)</strong></summary>
-
-1. Boot the target machine using the latest [NixOS ISO](https://github.com/MSF-OCB/org-nixos-config-public/wiki/Build-ISO).
+1. Boot the target machine using **any Linux x86-64 environment with kexec support**, or alternatively the [NixOS rescue ISO](https://github.com/MSF-OCB/org-nixos-config-public/wiki/Build-ISO).
 2. Ensure you can SSH into the target from your installation machine.
 
-</details>
+---
 
-<details>
-<summary><strong>Step 2 — Identify the disk(s)</strong></summary>
+## Step 2 — Identify the Disk(s)
 
 SSH into the target and list disks by ID:
 
 ```bash
 ls -al /dev/disk/by-id
-```
+````
 
 **Azure note:** OS disk and Data disk are **separate**; you’ll partition each accordingly.
 
-</details>
+---
 
-<details>
-<summary><strong>Step 3 — Configure <code>disko.diskDevice</code> in &lt;host&gt;.nix</strong></summary>
+## Step 3 — Configure `disko.diskDevice` in `<host>.nix`
 
 Set the target disk in your host definition:
 
@@ -72,10 +56,9 @@ disko.diskDevice = "/dev/disk/by-id/<disk-id>";
 
 **Azure with separate Data disk:** also define the Data disk partition configuration in the host’s disko config.
 
-</details>
+---
 
-<details>
-<summary><strong>Step 4 — Start ssh-agent and add your key</strong></summary>
+## Step 4 — Start ssh-agent and Add Your Key
 
 On the **installation machine**:
 
@@ -88,10 +71,9 @@ ssh-add /home/nixos/.ssh/id_ed25519
 * If using a **rescue ISO**, embed the key when building the ISO.
 * If using a **cloud provider rescue environment**, ensure the key is present before boot.
 
-</details>
+---
 
-<details>
-<summary><strong>Step 5 — Go to your configuration repo root</strong></summary>
+## Step 5 — Go to Your Configuration Repo Root
 
 This directory should contain the installation script `install.sh`:
 
@@ -99,10 +81,9 @@ This directory should contain the installation script `install.sh`:
 cd org-nixos-config-public
 ```
 
-</details>
+---
 
-<details>
-<summary><strong>Step 6 — Run the installer (relay or direct)</strong></summary>
+## Step 6 — Run the Installer (Relay or Direct)
 
 **Via relay:**
 
@@ -122,17 +103,16 @@ Show all options:
 ./install.sh
 ```
 
-</details>
+---
 
-<details>
-<summary><strong>Step 7 — Let the installation complete</strong></summary>
+## Step 7 — Let the Installation Complete
 
-The script will provision the machine. No action needed here until it finishes.
+The script will provision the machine.
+No action needed here until it finishes.
 
-</details>
+---
 
-<details>
-<summary><strong>Step 8 — Post-install actions</strong></summary>
+## Step 8 — Post-install Actions
 
 If successful, the script will:
 
@@ -142,14 +122,9 @@ If successful, the script will:
 **Final required action:**
 Commit these changes to the `main` branch of `org-nixos-config-public` so the new machine links to the repo configuration.
 
-</details>
-
 ---
 
 ## (Optional) Verify After Install
-
-<details>
-<summary><strong>Basic health checks</strong></summary>
 
 SSH to the new host (via relay or direct) and run:
 
@@ -160,6 +135,6 @@ systemctl status
 
 Confirm expected services are active and the hostname matches `<new_host_name_of_target>`.
 
-</details>
+```
 
 ---
