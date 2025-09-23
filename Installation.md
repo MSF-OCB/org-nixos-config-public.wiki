@@ -64,7 +64,7 @@ On the **installation machine**:
 
 ```bash
 eval $(ssh-agent)
-ssh-add /home/nixos/.ssh/id_ed25519
+ssh-add <private_key_path>
 ```
 
 * The corresponding **public key must be on the target**.
