@@ -158,7 +158,7 @@ sequenceDiagram
     participant NPA Account
     participant Repo[org-nixos-config-public]
 
-    Host->>GitHub Actions: Request latest config
+    Host->>Repo: Request latest config using SSH Key
     GitHub Actions->>NPA Account: Use Token & Keys
     GitHub Actions->>Repo: Fetch configs & secrets
     Repo->>GitHub Actions: Provide latest build
