@@ -154,15 +154,12 @@ graph TD
 ```mermaid
 sequenceDiagram
     participant Host
-    participant GitHub Actions
     participant NPA Account
     participant Repo[org-nixos-config-public]
 
     Host->>Repo: Request latest config using SSH Key
-    GitHub Actions->>NPA Account: Use Token & Keys
-    GitHub Actions->>Repo: Fetch configs & secrets
-    Repo->>GitHub Actions: Provide latest build
-    GitHub Actions->>Host: Deploy configs using Robot User SSH Key, rebuild NixOS
+    Host->>NPA Account: Use SSH Keys
+  
 ```
 
 ---
