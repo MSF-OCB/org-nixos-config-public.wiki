@@ -48,7 +48,17 @@ Enable the service in your host file:
 { config, ... }:
 
 {
-  settings.services.deployment_services.auto_deploy_my_project.enable = true;
+  time.timeZone = <...>;
+  settings = {
+    # There will be other settings already here
+
+    services = {
+      deployment_services = {
+        auto_deploy_my_project.enable = true;
+      };
+    };
+  };
+
 }
 ```
 
