@@ -245,9 +245,3 @@ git checkout main
 ```
 
 ---
-
-[demo-nixos-deploy]: https://github.com/msf-ocb/demo-nixos-deploy
-
-```
-
----
