@@ -162,7 +162,7 @@ sequenceDiagram
     GitHub Actions->>NPA Account: Use Token & Keys
     GitHub Actions->>Repo: Fetch configs & secrets
     Repo->>GitHub Actions: Provide latest build
-    GitHub Actions->>Host: Deploy configs, rebuild NixOS
+    GitHub Actions->>Host: Deploy configs using Robot User SSH Key, rebuild NixOS
 ```
 
 ---
