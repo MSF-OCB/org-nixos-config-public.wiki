@@ -10,13 +10,13 @@ To get started, simply **fork this repository** for your personal or organizatio
 
 ## 🚀 Quick Start
 
-- **[Build a Rescue ISO](https://github.com/MSF-OCB/org-nixos-config-public/wiki/Build-ISO)**  
-  Learn how to create a rescue ISO for the installation process.
-
 - **[Install a Fresh NixOS Instance](https://github.com/MSF-OCB/org-nixos-config-public/wiki/Installation)**  
   Step-by-step guide to deploying a new NixOS installation from this repository.
 
 - **[Repository Documentation](https://github.com/MSF-OCB/org-nixos-config-public/wiki/NixOS-Repository-Documentation)**  
   Explore the structure, modules, and configuration practices used in this repo.
+
+- **[Build a Rescue ISO](https://github.com/MSF-OCB/org-nixos-config-public/wiki/Build-ISO)**  
+  Learn how to create a rescue ISO for the installation process.
 
 ---
