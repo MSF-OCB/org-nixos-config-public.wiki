@@ -176,7 +176,9 @@ sequenceDiagram
     GitHub Actions->>Repo: Fetch configs & secrets
     GitHub Actions->>Host: Deploy configs using Robot User SSH Key, rebuild NixOS
 ```
+
 The Deployment is triggered by adding a commit message in this format x-nixos:rebuild:relay_port:XXXX where XXXX is the port number of the server you wish to rebuild.
+
 ---
 
 ## Directory Breakdown
