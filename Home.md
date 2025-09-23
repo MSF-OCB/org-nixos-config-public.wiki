@@ -1,6 +1,7 @@
 # Welcome to the Org-NixOS-Config-Public Repository
 
-This repository is designed to help you **manage a fleet of NixOS installations across an enterprise**.  
+This repository is designed to help you **manage a fleet of NixOS installations distribted across a wide area**. For more info please [see the README](https://github.com/MSF-OCB/org-nixos-config-public/blob/main/README.md)
+  
 It supports both **normal hosts** and **relay hosts**, ensuring seamless access to all systems regardless of their global location.  
 
 To get started, simply **fork this repository** for your personal or organizational use.  
@@ -17,13 +18,5 @@ To get started, simply **fork this repository** for your personal or organizatio
 
 - **[Repository Documentation](https://github.com/MSF-OCB/org-nixos-config-public/wiki/NixOS-Repository-Documentation)**  
   Explore the structure, modules, and configuration practices used in this repo.
-
----
-
-## 📖 About
-
-- **Enterprise ready**: manage laptops, servers, and field devices.  
-- **Secure by default**: relay access ensures hosts remain reachable.  
-- **Scalable design**: declarative, reproducible builds.  
 
 ---
