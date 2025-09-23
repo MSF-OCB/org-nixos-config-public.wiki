@@ -195,6 +195,7 @@ Avoid deploying directly from `main`. Instead, deploy from a protected `deploy` 
 
 ### Diagram: Production-Safe Branching
 
+```
 sequenceDiagram
   participant Main as main
   participant Deploy as deploy
@@ -204,7 +205,7 @@ sequenceDiagram
   Deploy->>Deploy: merge main -> deploy
   Deploy->>PROD: trigger deployment (deploy#1)
   Main->>Main: commit main#3
-
+```
 
 ---
 
