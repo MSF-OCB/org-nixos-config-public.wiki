@@ -195,17 +195,16 @@ Avoid deploying directly from `main`. Instead, deploy from a protected `deploy` 
 
 ### Diagram: Production-Safe Branching
 
-```mermaid
-gitGraph
-  commit id: "main commit 1"
-  commit id: "main commit 2"
-  branch deploy
-  checkout deploy
-  merge main
-  commit id: "deploy commit (trigger deployment)"
-  checkout main
-  commit id: "main commit 3"
-```
+sequenceDiagram
+  participant Main as main
+  participant Deploy as deploy
+  Main->>Main: commit main#1
+  Main->>Main: commit main#2
+  Note over Deploy: branch created from main
+  Deploy->>Deploy: merge main -> deploy
+  Deploy->>PROD: trigger deployment (deploy#1)
+  Main->>Main: commit main#3
+
 
 ---
 
