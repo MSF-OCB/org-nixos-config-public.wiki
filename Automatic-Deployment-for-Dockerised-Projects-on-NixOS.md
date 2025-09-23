@@ -195,17 +195,33 @@ Avoid deploying directly from `main`. Instead, deploy from a protected `deploy` 
 
 ### Diagram: Production-Safe Branching
 
-```
+```mermaid
 sequenceDiagram
-  participant Main as main
-  participant Deploy as deploy
-  Main->>Main: commit main#1
-  Main->>Main: commit main#2
-  Note over Deploy: branch created from main
-  Deploy->>Deploy: merge main -> deploy
-  Deploy->>PROD: trigger deployment (deploy#1)
-  Main->>Main: commit main#3
+  autonumber
+  participant Dev as Developer
+  participant GH as GitHub Actions
+  participant Relay as SSH Relay (optional)
+  participant Host as NixOS Host
+  participant Svc as systemd auto_deploy_my_project
+  participant Docker as Docker/Compose
+
+  Dev->>GH: Push to main or trigger workflow_dispatch
+  GH->>GH: Load secrets (ROBOT_KEY, tunnel ports)
+  GH->>Relay: SSH connect using robot key
+  alt via relay
+    Relay->>Host: SSH to host (robot user)
+  else direct
+    GH->>Host: SSH to host (robot user)
+  end
+  Host->>Svc: systemctl start auto_deploy_my_project
+  Svc->>Svc: Run pre-compose.sh (if present)
+  Svc->>Docker: docker compose pull
+  Docker-->>Svc: Images updated
+  Svc->>Docker: docker compose up -d
+  Docker-->>Svc: Services running
+  Svc-->>GH: Exit status and logs
 ```
+
 
 ---
 
